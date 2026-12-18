@@ -1,0 +1,66 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "main": "index.js",
+  "directories": {
+    "doc": "doc"
+  },
+  "workspaces": [
+      "src/front",
+      "src/back",
+      "src/shared",
+      "src/domain"
+  ],
+  "scripts": {
+    "db:init": "mkdir -p database/data && sqlite3 -bail database/data/dsomm.db < database/migrations/001_initial_schema.sql",
+    "db:seed": "database/data/dsomm.db < database/seeds/001.dsomm.sql",
+    "db:bootstrap": "node database/tools/create-admin.mjs",
+    "db:populate": "npm run db:seed && npm run db:bootstrap",
+    "db:setup": "npm run db:init && npm run db:bootstrap",
+    "dev": "concurrently --kill-others --names front,back \"npm run dev:front\" \"npm run dev:back\"",
+    "dev:front": "npm --prefix src/front run start",
+    "dev:back": "npm --prefix src/back run start:dev",
+    "build:front": "npm --prefix front run build",
+    "build:back": "npm --prefix front run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/just-a-steady-turtle/dsomm-wheel.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/just-a-steady-turtle/dsomm-wheel/issues"
+  },
+  "homepage": "https://github.com/just-a-steady-turtle/dsomm-wheel#readme",
+  "private": true,
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^10.0.1",
+    "ansi-regex": "^6.6.0",
+    "ansi-styles": "^6.2.3",
+    "argon2": "^0.45.3",
+    "chalk": "^6.0.1",
+    "cliui": "^9.0.1",
+    "emoji-regex": "^10.6.0",
+    "escalade": "^3.2.0",
+    "get-caller-file": "^2.0.5",
+    "get-east-asian-width": "^1.7.0",
+    "rxjs": "^7.8.2",
+    "shell-quote": "^1.12.0",
+    "string-width": "^8.3.0",
+    "strip-ansi": "^7.2.0",
+    "supports-color": "^11.0.0",
+    "tree-kill": "^1.2.2",
+    "tslib": "^2.9.1",
+    "wrap-ansi": "^9.0.2",
+    "y18n": "^5.0.8",
+    "yaml": "^2.9.1",
+    "yargs": "^18.2.0",
+    "yargs-parser": "^22.0.1"
+  }
+}

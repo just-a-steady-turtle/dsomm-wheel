@@ -1,0 +1,25 @@
+{
+    "name" : "DSOMM Assessment",
+
+    "dockerComposeFile": "compose.yaml",
+    "service": "workspace",
+    "workspaceFolder": "/workspace",
+
+    "remoteUser": "node",
+    "updateRemoteUserUID": true,
+
+    "shutdownAction": "stopCompose",
+
+    "forwardPorts": [5173, 3000],
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "dbaeumer.vscode-eslint",
+                "esbenp.prettier-vscode",
+                "alexcvzz.vscode-sqlite",
+                "redhat.vscode-yaml"
+            ]
+        }
+    }
+}
