@@ -9,14 +9,11 @@
       "src/front",
       "src/back",
       "src/shared",
-      "src/domain"
+      "src/domain",
+      "database"
   ],
   "scripts": {
-    "db:init": "mkdir -p database/data && sqlite3 -bail database/data/dsomm.db < database/migrations/001_initial_schema.sql",
-    "db:seed": "database/data/dsomm.db < database/seeds/001.dsomm.sql",
-    "db:bootstrap": "node database/tools/create-admin.mjs",
-    "db:populate": "npm run db:seed && npm run db:bootstrap",
-    "db:setup": "npm run db:init && npm run db:bootstrap",
+    "db:setup": "bash database/tools/setup.sh",
     "dev": "concurrently --kill-others --names front,back \"npm run dev:front\" \"npm run dev:back\"",
     "dev:front": "npm --prefix src/front run start",
     "dev:back": "npm --prefix src/back run start:dev",

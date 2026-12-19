@@ -29,7 +29,7 @@ if(plainPassword !== confirmation) {
 const passwordHash = await hashPassword(plainPassword);
 
 const db = new DatabaseSync(
-    'database/data/dsomm.db'
+    'data/dsomm.db'
 );
 
 try {

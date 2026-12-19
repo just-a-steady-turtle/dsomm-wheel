@@ -8,6 +8,7 @@
     "remoteUser": "node",
     "updateRemoteUserUID": true,
 
+    "postCreateCommand": "npm ci",
     "shutdownAction": "stopCompose",
 
     "forwardPorts": [5173, 3000],
