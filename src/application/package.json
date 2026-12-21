@@ -1,0 +1,22 @@
+{
+    "name": "@dsomm/application",
+    "version": "1.0.0",
+    "private": true,
+    "type": "commonjs",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "scripts": {
+        "build": "tsc -p tsconfig.json",
+        "watch": "tsc -p tsconfig.json --watch"
+    },
+    "dependencies": {
+        "@dsomm/application": "*",
+        "@dsomm/domain": "*",
+        "@dsomm/infrastructure": "*",
+        "@dsomm/shared": "*",
+        "crypto": "^1.0.1"
+    },
+    "devDependencies": {
+        "typescript": "^6.0.3"
+    }
+}

@@ -4,7 +4,7 @@
     "type": "module",
     "scripts": {
         "db:init": "mkdir -p data && sqlite3 -bail data/dsomm.db < migrations/001_initial_schema.sql",
-        "db:seed": "sqlite3 -bail data/dsomm.db < seeds/001.dsomm.sql",
+        "db:seed": "node tools/generate-seed.mjs > seeds/001.dsomm.sql && sqlite3 -bail data/dsomm.db < seeds/001.dsomm.sql",
         "db:bootstrap": "node tools/create-admin.mjs"
     }
 }

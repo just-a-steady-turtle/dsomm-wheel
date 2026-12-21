@@ -6,8 +6,8 @@ import {
     Body
 } from '@nestjs/common';
 
-import { AssessmentService } from '../appservices/assessment.service'
-import { AssessmentDto, PatchAssessmentDto } from '@dsomm/shared'
+import { AssessmentService } from '@dsomm/application'
+import { AssessedActivityDto, PatchAssessmentDto } from '@dsomm/shared'
 
 
 @Controller('assessment')
@@ -19,7 +19,7 @@ export class AssessmentController {
     @Get(':tenantId')
     getAssessment(
         @Param('tenantId') tenantId: string
-    ): AssessmentDto {
+    ): AssessedActivityDto[] {
         return this.assessmentService.getAssessment(tenantId);
     }
 

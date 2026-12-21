@@ -1,17 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { parseAllDocuments } from 'yaml';
 
-import { randomUUID } from 'node:crypto';
+import { randomUUID } from 'crypto';
 
-const uid = randomUUID();
+const tenantUid = randomUUID();
 
 const statements = [
     'PRAGMA foreign_keys = ON;',
     'BEGIN TRANSACTION;',
-    `INSERT INTO tenant (uid, name) VALUES (${quote(uid)}, "Accolades");`
+    `INSERT INTO tenant (uid, name) VALUES (${quote(tenantUid)}, "Accolades");`
 ];
 
-const content = readFileSync(process.argv[2], "utf8");
+const content = readFileSync("tools/dsomm-model.yaml", "utf8");
 const documents = parseAllDocuments(content);
 
 let dimensionId = 0;
@@ -48,6 +48,11 @@ for(const document of documents) {
                 statements.push(
                     `INSERT INTO activity (uid, category_id, name, level)
                     VALUES (${quote(activity.uuid)}, ${categoryId}, ${quote(name)}, ${activity.level});`
+                );
+
+                statements.push(
+                    `INSERT INTO activity_assessment (tenant_uid, activity_uid, status, criticality)
+                    VALUES (${quote(tenantUid)}, ${quote(activity.uuid)}, ${0}, ${1});`
                 );
             }
 

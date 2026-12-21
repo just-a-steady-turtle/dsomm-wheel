@@ -50,8 +50,8 @@ CREATE TABLE tenant (
 ) STRICT;
 
 CREATE TABLE admin (
-    username TEXT NOT NULL,
     tenant_uid TEXT NOT NULL,
+    username TEXT NOT NULL,
     password_hash TEXT NOT NULL,
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -64,7 +64,7 @@ CREATE TABLE admin (
 
 -- Stores the current organizational assessment of an activity.
 CREATE TABLE activity_assessment(
-    client_uid TEXT NOT NULL,
+    tenant_uid TEXT NOT NULL,
     activity_uid TEXT NOT NULL,
     
     status INTEGER NOT NULL
@@ -75,14 +75,14 @@ CREATE TABLE activity_assessment(
 
     updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
-    PRIMARY KEY (client_uid, activity_uid)
+    PRIMARY KEY (tenant_uid, activity_uid)
 
     FOREIGN KEY (activity_uid)
         REFERENCES activity(uid)
         ON DELETE RESTRICT,
 
-    FOREIGN KEY (client_uid)
-        REFERENCES client(uid)
+    FOREIGN KEY (tenant_uid)
+        REFERENCES tenant(uid)
         ON DELETE RESTRICT
 ) STRICT;
 

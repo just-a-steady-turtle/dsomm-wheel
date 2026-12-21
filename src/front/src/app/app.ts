@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ActivityWheel } from './assessment/activity-wheel/activity-wheel';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, ActivityWheel],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

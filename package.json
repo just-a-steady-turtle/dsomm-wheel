@@ -10,6 +10,8 @@
       "src/back",
       "src/shared",
       "src/domain",
+      "src/infrastructure",
+      "src/application",
       "database"
   ],
   "scripts": {

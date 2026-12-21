@@ -1,0 +1,17 @@
+:host {
+    display: block;
+    min-width: 0;
+}
+
+.wheel-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.wheel {
+    display: block;
+    width: min(100%, 80dvh);
+    height: auto;
+}
