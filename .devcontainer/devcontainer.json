@@ -19,7 +19,8 @@
                 "dbaeumer.vscode-eslint",
                 "esbenp.prettier-vscode",
                 "alexcvzz.vscode-sqlite",
-                "redhat.vscode-yaml"
+                "redhat.vscode-yaml",
+                "Angular.ng-template"
             ]
         }
     }

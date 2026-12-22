@@ -1,0 +1,39 @@
+@if(segments$ | async; as segments) {
+    <div class="wheel">
+        <svg 
+            viewBox="-300 -300 600 600"
+            perspectiveAspectRatio="xMidYMid meet">
+
+            @for(segment of segments; track segment.category_tuple.name + ':' + segment.level) {
+                <path
+                    class="wheel-segment"
+                    [attr.d]="segment.path"
+                    [attr.fill]="segment.color"
+                    stroke="white"
+                    stroke-width="1"
+                    (mouseenter)="raiseSegment($event)"
+                    (click)="selectSegment(segment)">
+                </path>
+
+                @for(label of segment.labels ?? []; track label.id ){
+                        <defs>
+                            <path 
+                                [attr.id]="label.id"
+                                [attr.d]="label.path">
+                            </path>
+                        </defs>
+
+                        <text font-size="7" text-anchor="middle">
+                            <textPath
+                                [attr.href]="'#' + label.id"
+                                startOffset="50%">
+
+                                {{ label.text }}
+
+                            </textPath>
+                        </text>
+                }
+            }
+        </svg>
+    </div>
+}

@@ -9,7 +9,8 @@
         "declarationMap": true,
         "strict": true,
         "experimentalDecorators": true,
-        "emitDecoratorMetadata": true
+        "emitDecoratorMetadata": true,
+        "types": ["node"]
     },
     "include": ["**/*.ts"],
     "exclude": ["dist", "node_modules"]

@@ -6,15 +6,17 @@
     "doc": "doc"
   },
   "workspaces": [
-      "src/front",
-      "src/back",
-      "src/shared",
-      "src/domain",
-      "src/infrastructure",
-      "src/application",
-      "database"
+    "src/front",
+    "src/back",
+    "src/shared",
+    "src/domain",
+    "src/infrastructure",
+    "src/application",
+    "database"
   ],
   "scripts": {
+    "build:libs": "npm run build -w @dsomm/domain && npm run build -w @dsomm/shared && npm run build -w @dsomm/application && npm run build -w @dsomm/infrastructure",
+    "predev": "npm run build:libs",
     "db:setup": "bash database/tools/setup.sh",
     "dev": "concurrently --kill-others --names front,back \"npm run dev:front\" \"npm run dev:back\"",
     "dev:front": "npm --prefix src/front run start",
@@ -36,6 +38,7 @@
   "homepage": "https://github.com/just-a-steady-turtle/dsomm-wheel#readme",
   "private": true,
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "concurrently": "^10.1.0"
   },
   "dependencies": {

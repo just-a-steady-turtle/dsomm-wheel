@@ -1,0 +1,13 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+}
+
+top-menu {
+    flex: 0 0 auto;
+}
+
+app-assessment-container {
+    flex: 1 1 auto;
+}

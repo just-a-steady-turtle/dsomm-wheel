@@ -1,0 +1,18 @@
+:host {
+    display: flex;
+    flex-direction: row;
+    min-height: 0;
+}
+
+.activity-detail {
+    display: flex;
+    flex: 0 0 30%;
+    background-color: pink;
+}
+
+.wheel-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 0 0 70%;
+}

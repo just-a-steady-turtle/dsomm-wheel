@@ -27,7 +27,8 @@ export class AssessmentController {
     updateAssessment(
         @Param('tenantId') tenantId: string,
         @Body() body: PatchAssessmentDto
-    ) {
-        return this.assessmentService.updateAssessment(tenantId, body.patchedActivities);
+    ): boolean {
+        return false;
+        //return this.assessmentService.updateAssessment(tenantId, body.patchedActivities);
     }
 }
