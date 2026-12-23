@@ -1,30 +1,41 @@
-import { Component, output, OutputEmitterRef } from '@angular/core';
-import { AsyncPipe, JsonPipe } from '@angular/common';
-import { map } from 'rxjs';
+import { Component, output, OutputEmitterRef, input, InputSignal, computed, inject } from '@angular/core';
 import { createWheelSegments } from './wheel-layout';
-import { WheelSegment } from '../models/wheel-segment';
-import type { WheelSegmentSelection } from '../models/wheel-segment-selection';
-import { Observable } from 'rxjs';
-
-
+import { WheelSegment } from './models/wheel-segment';
 import * as d3 from 'd3';
+import { AssessementModel } from '../../../domain/models/assessement-model';
+import { AssessementSelectionState } from '../state/assessment-selection.state';
 
 @Component({
-  imports: [AsyncPipe, JsonPipe],
+  imports: [],
   selector: 'app-activity-wheel',
   styleUrl: './activity-wheel.css',
   templateUrl: './activity-wheel.html',
 })
 export class ActivityWheel {
   /**
-   * Output provided by parent when a segment is clicked.
+   * Unique levels used to generate the wheel.
    */
-  selectedSegment: OutputEmitterRef<WheelSegmentSelection> = output<WheelSegmentSelection>();
+  assessmentModel: InputSignal<AssessementModel> = input.required<AssessementModel>();
 
-  public readonly segments$: Observable<WheelSegment[]> = this.activities$.pipe(
-      map(activities => createWheelSegments(activities))
-  );
+  protected readonly selectionState = inject(AssessementSelectionState);
+  /**
+   * Computed wheel segments for the given wheel.
+   */
+  public readonly segments = computed(() => {
+    return createWheelSegments(this.assessmentModel().categories, this.assessmentModel().levels)
+  });
 
+  
+  public selectedKey = computed(() => {
+    const selection = this.selectionState.current();
+
+    if(selection == null) {
+      return "";
+    }
+
+    return this.selectionState.current()?.toKey()
+  });
+  
   /**
    * Raises a segment to the foreground.
    * Acts in accord wiht HOVER to make selected element appear in the foreground.
@@ -39,9 +50,6 @@ export class ActivityWheel {
    * @param segment The segment to be displayed.
    */
   public selectSegment(segment: WheelSegment) {
-    const segmentSelection = this.selectedSegment.emit({
-      categoryId: segment.category_tuple.categoryId,
-      level: segment.level
-    });
+    this.selectionState.select(segment.category);
   }
 }

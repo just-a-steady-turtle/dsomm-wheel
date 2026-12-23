@@ -1,4 +1,5 @@
-import { Category } from "../../../domain/models/category.model";
+import { Category } from "../../../../domain/models/category.model";
+import { CategoryLevelKey } from "../../../models/category-level-key";
 
 export interface WheelLabel {
     readonly id: string;
@@ -7,9 +8,7 @@ export interface WheelLabel {
 }
 
 export interface WheelSegment {
-    category_tuple: Category;
-    level: number;
-    color: string;
+    category: CategoryLevelKey;
     path: string;
     labels?: WheelLabel[]
 }

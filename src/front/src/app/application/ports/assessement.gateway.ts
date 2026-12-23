@@ -5,5 +5,5 @@ import { AssessementUpdate } from "../models/assessement-update";
 export interface AssessementGateway {
     get(tenantId: string): Observable<AssessementModel>;
 
-    update(tenantId: string, changes: AssessementUpdate);
+    update(tenantId: string, changes: AssessementUpdate): Observable<void>;
 }

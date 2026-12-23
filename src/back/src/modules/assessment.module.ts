@@ -1,10 +1,10 @@
 import { Module } from "@nestjs/common";
 import { DatabaseModule, SQLITE_DATABASE } from "./database.module";
 import { AssessmentController } from "../controllers/assessment.controller";
-import { Sqlite3AssessmentQueries } from "@dsomm/infrastructure"
-import { AssessmentService } from "@dsomm/application";
 
 import type Database from "better-sqlite3";
+import { AssessmentService } from '../application/services/assessment.service'
+import { Sqlite3AssessmentQueries } from "../infrastructure/queries/sqlite3-assessment.queries";
 
 export const ASSESSMENT_QUERIES = Symbol("ASSESSMENT_QUERIES");
 

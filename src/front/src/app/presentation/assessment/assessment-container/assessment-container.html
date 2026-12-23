@@ -1,9 +1,11 @@
-<app-activity-wheel class="wheel-container"
-                    (selectedSegment)="selectSegment($selectedSegment)">
+@if(assessementModel(); as assessment) {
+    <app-activity-wheel class="wheel-container"
+                        [assessementModel]="assessementModel">
+    </app-activity-wheel>
 
-</app-activity-wheel>
-
-<app-activity-detail class="activity-detail"
-                     [selectedActivites]="selectedActivities">
-
-</app-activity-detail>
+    <app-activity-detail class="activity-detail"
+                        [assessementModel]="assessementModel">
+    </app-activity-detail>
+} @else {
+    <p> Loading or could not get activities </p>
+}

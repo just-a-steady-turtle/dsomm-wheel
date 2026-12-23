@@ -9,20 +9,17 @@
     "src/front",
     "src/back",
     "src/shared",
-    "src/domain",
-    "src/infrastructure",
-    "src/application",
     "database"
   ],
   "scripts": {
-    "build:libs": "npm run build -w @dsomm/domain && npm run build -w @dsomm/shared && npm run build -w @dsomm/application && npm run build -w @dsomm/infrastructure",
-    "predev": "npm run build:libs",
     "db:setup": "bash database/tools/setup.sh",
-    "dev": "concurrently --kill-others --names front,back \"npm run dev:front\" \"npm run dev:back\"",
-    "dev:front": "npm --prefix src/front run start",
-    "dev:back": "npm --prefix src/back run start:dev",
-    "build:front": "npm --prefix front run build",
-    "build:back": "npm --prefix front run build"
+    "build:front": "npm run build -w @dsomm/front",
+    "build:back": "npm run build -w @dsomm/back",
+    "build": "npm run build:front && npm run build:back",
+    "predev": "npm run build -w @dsomm/shared && npm run build -w @dsomm/back && npm run build -w @dsomm/front",
+    "dev:front": "npm run start -w @dsomm/front",
+    "dev:back": "npm run start -w @dsomm/back",
+    "dev": "concurrently --kill-others --names front,back \"npm run dev:front\" \"npm run dev:back\""
   },
   "repository": {
     "type": "git",

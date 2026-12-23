@@ -1,2 +1,25 @@
 <div class="activity-detail">
+    @if(assessmentModel(); as model) {
+        <h3> {{ model.getCurrentKey().category.category }} </h3>
+
+        <div class="levels-menu">  
+            @for(level of model.levels; track level) {
+                <div class="level-item">
+                    <p> L{{ level }}</p>
+                </div>
+            } @empty {
+                
+            }
+        </div>
+
+        @for(activity of model.getCurrentAggregate(); track activity.uid) {
+            <app-activity-card
+                [activity]="activity">
+            </app-activity-card>
+        } @empty {
+            <p> No activities selected.</p>
+        }
+    } @else {
+        <p> NOTHIIIING </p>
+    }
 </div>

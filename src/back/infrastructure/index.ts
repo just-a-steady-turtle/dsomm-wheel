@@ -1,1 +1,0 @@
-export { Sqlite3AssessmentQueries } from './queries/sqlite3-assessment.queries'

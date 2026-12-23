@@ -10,7 +10,7 @@ export interface AssessedActivityReadModel {
     category: string;
     category_id: number;
     name: string;
-    level: number;
     status: number;
     criticality: number;
+    level: number;
 }

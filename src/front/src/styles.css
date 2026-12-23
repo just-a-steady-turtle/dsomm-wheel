@@ -2,3 +2,26 @@
 body {
     margin: 0;
 }
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --color-midnight: #061b30;
+    --color-deep-blue: #104b7b;
+    --color-primary: #0065cd;
+    --color-light-blue: #52a9cf;
+
+    --color-background: #f8fafc;
+    --color-surface: #ffffff;
+    --color-border: #e2e8f0;
+
+    --assessment-color-1: #c7bedf;
+    --assessment-color-2: #acd9ef;
+    --assessment-color-3: #9bd3b2;
+    --assessment-color-4: #f9d78a;
+    --assessment-color-5: #f4b4b1;
+}

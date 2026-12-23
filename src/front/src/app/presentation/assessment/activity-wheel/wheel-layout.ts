@@ -1,25 +1,15 @@
 import * as d3 from 'd3';
-import { AssessedActivityDto } from '@dsomm/shared';
-import { uniqBy } from 'lodash-es';
+import { Category } from '../../../domain/models/category.model';
+import { WheelSegment } from './models/wheel-segment';
+import { CategoryLevelKey } from '../../models/category-level-key';
 
-function convertToColor(level: number) {
-    switch(level){
-        case 1:
-            return "#008ca4";
-        case 2:
-            return "#007398";
-        case 3:
-            return "#1a5a86";
-        case 4:
-            return "#28436f";
-        case 5:
-            return "#292f56";
-        default:
-            throw new Error("Could not convert number");
-    }
-}
-
-function wrapLabel(text: string, maxLength: number) {
+/**
+ * Converts a a line into several if it passes a g iven number.
+ * @param text The text to wrap.
+ * @param maxLength The text's max length.
+ * @returns The array of generated lines. 
+ */
+function wrapLabel(text: string, maxLength: number): string[] {
     const words = text.trim().split(/\s+/);
     const lines: string[] = [];
     let currentLine = '';
@@ -43,47 +33,64 @@ function wrapLabel(text: string, maxLength: number) {
 
     return lines;
 }
+/**
+ * Generate the labels for the wheel.
+ * @param sector Given sector the generate the labels from.
+ * @returns The generated lables.
+ */
+function generateLabels(sector: d3.PieArcDatum<Category>) {
+    const lines = wrapLabel(sector.data.category, 20);
+    const labels = lines.map((text, index) => {
+        const path = d3.path();
 
+        path.arc(
+            0,
+            0,
+            260 + 10 * index,
+            sector.startAngle,
+            sector.endAngle
+        );
 
-function generatePaths(sectors: d3.PieArcDatum<WheelCategory>[], scaleBands :d3.ScaleBand<number>, levels: number[]) : WheelSegment[]{
+        return {
+            id: `label-${sector.data.category}-${sector.data.categoryId}-${index}`,
+            text,
+            path: path.toString()
+        };
+    });
+    return labels;
+}
+
+/**
+ * Use D3 pie and Scaledband to combine angular and radial properties to create a heatmap.
+ * @param sectors Angular sectors.
+ * @param scaleBands Radial sectors.
+ * @param levels Levels.
+ * @returns A list of generetaed wheel segments.
+ */
+function generatePaths(sectors: d3.PieArcDatum<Category>[], scaleBands :d3.ScaleBand<number>, levels: number[]) : WheelSegment[]{
     const arc = d3.arc();
     const result: WheelSegment[] = [];
    
-
-    for(const category of sectors) {
-        const lines = wrapLabel(category.data.name, 20);
-        const labels = lines.map((text, index) => {
-            const path = d3.path();
-
-            path.arc(
-                0,
-                0,
-                260 + 10 * index,
-                category.startAngle,
-                category.endAngle
-            )
-
-            return {
-                id: `label-${category.data.name}-${category.data.categoryId}-${index}`,
-                text,
-                path: path.toString()
-            };
-        });
+    for(const sector of sectors) {
+        const labels = generateLabels(sector);
 
         for(const level of levels) {
 
             const path = arc({
-                startAngle: category.startAngle,
-                endAngle: category.endAngle,
+                startAngle: sector.startAngle,
+                endAngle: sector.endAngle,
                 innerRadius: scaleBands(level)!,
                 outerRadius: scaleBands(level)! + scaleBands.bandwidth()
             });
 
             if(path != null) {
+                const categoryLevelKey = new CategoryLevelKey(
+                    sector.data,
+                    level
+                );
+
                 result.push({
-                    category_tuple: category.data,
-                    level: level,
-                    color: convertToColor(level),
+                    category: categoryLevelKey,
                     path: path,
                     labels: level === 5 ? labels : undefined
                 });
@@ -94,21 +101,19 @@ function generatePaths(sectors: d3.PieArcDatum<WheelCategory>[], scaleBands :d3.
     return result;
 }
 
+
+/**
+ * Transforms the categories and levels into a collection of WheelSegments ready to be drawn.
+ * @param categories Categories to transforms.
+ * @param levels Levels to transforms.
+ * @returns An array of wheel segments ready to be drawn.
+ */
 export function createWheelSegments(
-    activities: AssessedActivityDto[]
+    categories: Category[],
+    levels: number[]
 ): WheelSegment[] {
-    const categories: WheelCategory[] = uniqBy(activities, 'category_id').map(
-        activity => ({
-            name: activity.category,
-            categoryId: activity.category_id
-        })
-    );
 
-    const levels = [1, 2, 3, 4, 5];
-
-    console.log(levels);
-
-    const categorySectors = d3.pie<WheelCategory>()
+    const categorySectors = d3.pie<Category>()
         .value(() => 1)
         .sort(null)(categories);
 
@@ -116,7 +121,5 @@ export function createWheelSegments(
         .domain(levels)
         .range([20, 250]);
 
-    const paths = generatePaths(categorySectors, levelRadialScale, levels);
-
-    return paths;
+    return generatePaths(categorySectors, levelRadialScale, levels);
 }

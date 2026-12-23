@@ -1,42 +1,36 @@
+import { Category } from "./category.model";
+import { Dimension } from "./dimension.model";
+
 /**
  * Model for an Assessed Activity.
  */
 export class AssessedActivity {
     public readonly uid: string;
 
-    public readonly dimension: string;
-
-    public readonly dimension_id: number;
-
-    public readonly category: string;
-
-    public readonly category_id: number;
+    public readonly dimension: Dimension;
+    public readonly category: Category;
 
     public readonly name: string;
     
+    public readonly level: number;
+
     public readonly status: number;
 
     public readonly criticality: number;
 
-    public readonly level: number;
-
     constructor(uid: string, 
-                dimension: string,
-                dimension_id: number,
-                category: string,
-                category_id: number,
+                dimension: Dimension,
+                category: Category,
                 name: string,
+                level: number,
                 status: number, 
-                criticality: number, 
-                level: number) {
+                criticality: number) {
         this.uid = uid;
         this.dimension = dimension;
-        this.dimension_id = dimension_id;
         this.category = category;
-        this.category_id = category_id;
         this.name = name;
+        this.level = level;
         this.status = status;
         this.criticality = criticality;
-        this.level = level;
     }
 }

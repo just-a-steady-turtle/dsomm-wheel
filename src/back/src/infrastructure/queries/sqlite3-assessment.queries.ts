@@ -1,9 +1,8 @@
 import type Database from "better-sqlite3";
 
-import { AssessedActivityQuery } from "@dsomm/application"
-import { AssessedActivityReadModel } from "@dsomm/application/dist/readmodels/assessed-activity.readmodel";
-
 import { UUID } from "crypto";
+import { AssessedActivityQuery } from "../../application/ports/assessment.queries";
+import { AssessedActivityReadModel } from "../../application/readmodels/assessed-activity.readmodel";
 
 /**
  * SQLITE3 implementation of the Assessment Queries
@@ -23,9 +22,9 @@ export class Sqlite3AssessmentQueries implements AssessedActivityQuery {
                     c.name as category,
                     c.id as category_id,
                     a.name as name,
-                    a.level as level,
                     aa.status as status, 
-                    aa.criticality as criticality
+                    aa.criticality as criticality,
+                    a.level as level
                 FROM activity_assessment as aa
                 INNER JOIN activity as a
                     ON aa.activity_uid = a.uid

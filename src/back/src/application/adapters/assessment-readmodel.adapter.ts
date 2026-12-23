@@ -11,10 +11,9 @@ export class AssessmentMapper {
      * @returns The converted list of DTOs.
      */
     public static toDTO(assessedActivityReadmodels: AssessedActivityReadModel[]): AssessedActivityDto[] {
-        const asssedActivityDtos: AssessedActivityDto[] = [];
-
+        const assedActivityDtos: AssessedActivityDto[] = [];
         assessedActivityReadmodels.forEach(value => {
-            asssedActivityDtos.push(
+            assedActivityDtos.push(
                 new AssessedActivityDto(
                     value.uid,
                     value.dimension,
@@ -22,13 +21,13 @@ export class AssessmentMapper {
                     value.category,
                     value.category_id,
                     value.name,
-                    value.level,
                     value.status,
-                    value.criticality
+                    value.criticality,
+                    value.level
                 )
             );
         });
 
-        return asssedActivityDtos;
+        return assedActivityDtos;
     }
 }

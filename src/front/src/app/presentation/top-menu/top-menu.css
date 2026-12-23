@@ -1,4 +1,112 @@
 .top-menu {
+    display: flex;
     height: 10vh;
-    background-color: blueviolet;
+    align-items: center;
+    padding: 12px 14px;
+    justify-content: space-between;
+    box-sizing: border-box;
+
+    position: relative;
+
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 3px 12px rgba(6, 27, 48, 0.06);
+}
+
+.top-menu::after {
+    content: "";
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        var(--color-midnight),
+        var(--color-primary),
+        var(--color-light-blue),
+        var(--assessment-color-3),
+        var(--color-border)
+    );
+}
+.top-menu-left-container,
+.top-menu-right-container {
+    display: flex;
+    align-items: center;
+    flex: 1 1 0;
+    max-width: 45%;
+    min-width: 0;
+}
+
+.top-menu-right-container {
+    justify-content: flex-end;
+}
+
+.logo {
+    width: 100%;
+    height: auto;
+    max-width: 15vw;
+}
+
+.login-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    position: relative;
+    isolation: isolate;
+
+    padding: 10px 20px;
+
+    border: 1px solid var(--color-deep-blue);
+    border-radius: 6px;
+
+    transition: 
+        border-color 250ms ease,
+        box-shadow 250ms ease
+        color 250ms ease,
+        transform 150ms ease;
+
+    background-color: var(--color-midnight);
+    color: white;
+}
+.login-button:hover {
+    cursor: pointer;
+
+    border-color: whitesmoke;
+    box-shadow: 0 0 2px rgba(82, 169, 207, 0.25);
+}
+
+.login-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+        50deg,
+        var(--assessment-color-1),
+        var(--assessment-color-2),
+        var(--assessment-color-3),
+        var(--assessment-color-4),
+        var(--assessment-color-5)
+    );
+
+    opacity: 0;
+    transition: opacity 350ms ease;
+}
+.login-button:hover::before {
+    opacity: 0.2;
+}
+.login-icon {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+
+    background-color: currentColor;
+    mask: url('/icons/login.svg') center / contain no-repeat;
 }

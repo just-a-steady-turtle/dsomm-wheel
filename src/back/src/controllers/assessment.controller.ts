@@ -6,8 +6,8 @@ import {
     Body
 } from '@nestjs/common';
 
-import { AssessmentService } from '@dsomm/application'
 import { AssessedActivityDto, PatchAssessmentDto } from '@dsomm/shared'
+import { AssessmentService } from '../application/services/assessment.service'
 
 
 @Controller('assessment')

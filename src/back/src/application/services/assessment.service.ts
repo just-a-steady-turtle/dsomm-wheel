@@ -1,4 +1,4 @@
-import { AssessedActivityDto, PatchAssessedActivityDto } from '@dsomm/shared';
+import { AssessedActivityDto, PatchAssessmentDto } from '@dsomm/shared';
 import { AssessedActivityQuery } from "../ports/assessment.queries";
 import { AssessmentMapper } from "../adapters/assessment-readmodel.adapter";
 
@@ -18,7 +18,7 @@ export class AssessmentService {
         return AssessmentMapper.toDTO(assessedActivities);
     }
 
-    public updateAssessment(tenantId: string, patchedActivities: PatchAssessedActivityDto[]): boolean {
+    public updateAssessment(tenantId: string, patchedActivities: PatchAssessmentDto[]): boolean {
         // Validate STRING into UUID
         // Call database to retrieve objects
         // Return ?

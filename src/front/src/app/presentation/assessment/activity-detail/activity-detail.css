@@ -1,0 +1,31 @@
+.activity-detail {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0 2%;
+
+    overflow: auto;
+    min-height: 0;
+}
+
+.levels-menu {
+    display: inline-flex;
+    gap: 5%;
+    background-color: brown;
+    width: 100%;
+    padding: 0 2%;
+}
+
+.level-item {
+    border: 1px solid black;
+    border-radius: 6px;
+    padding: 2% 2%;
+}
+
+.level-item:hover {
+    cursor: pointer;
+}
+
+.level-item p {
+    margin: 0;
+}

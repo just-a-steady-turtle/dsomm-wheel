@@ -1,12 +1,14 @@
-import { Component, input, InputSignal } from '@angular/core';
-import { AssessedActivity as AssessedActivity } from '../../../domain/models/assessed-activity.model';
+import { Component, computed, Input, input, InputSignal, Signal } from '@angular/core';
+import { ActivityCard } from '../activity-card/activity-card';
+import { CategoryAggregate } from '../../../domain/models/category-aggregate.model';
+import { AssessementModel } from '../../../domain/models/assessement-model';
 
 @Component({
-  imports: [],
+  imports: [ActivityCard],
   selector: 'app-activity-detail',
   styleUrl: './activity-detail.css',
   templateUrl: './activity-detail.html',
 })
 export class ActivityDetail {
-  selectedSegment: InputSignal<AssessedActivity[]> = input.required<AssessedActivity[]>();
+  assessmentModel: InputSignal<AssessementModel | null> = input.required<AssessementModel | null>();
 }
